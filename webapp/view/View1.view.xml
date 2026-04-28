@@ -1,0 +1,83 @@
+<mvc:View
+    controllerName="project3.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="page" title="Orders" busy="{appView>/busy}" class="sapUiContentPadding">
+        <content>
+            <Panel headerText="Filters" expandable="true" expanded="true">
+                <content>
+                    <Toolbar>
+                        <Input id="orderIdSearch" placeholder="Search Order ID" width="120px" />
+                        <Button text="Search" type="Emphasized" press="onFilterChange" />
+                        <Label text="Ship Country" />
+                        <Select id="countrySelect" change="onFilterChange">
+                            <core:Item key="" text="All" />
+                        </Select>
+                        <Label text="Freight" />
+                        <Input id="freightMin" placeholder="Min" width="80px" change="onFilterChange" />
+                        <Input id="freightMax" placeholder="Max" width="80px" change="onFilterChange" />
+                        <Label text="Order Date" />
+                        <DatePicker id="dateFrom" width="120px" change="onFilterChange" />
+                        <DatePicker id="dateTo" width="120px" change="onFilterChange" />
+                        <Button text="Reset" type="Reject" press="onResetFilters" />
+                    </Toolbar>
+                </content>
+            </Panel>
+            <Table id="ordersTable" growing="true" growingThreshold="20" growingScrollToLoad="true" updateFinished="onUpdateFinished" sticky="ColumnHeaders" alternateRowColors="true" noDataText="No Orders Found" items="{/Orders}">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Orders" />
+                        <ToolbarSpacer />
+                        <Button icon="sap-icon://action-settings" tooltip="Personalize Columns" press="onPersonalize" />
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column id="colOrderID"><Text text="Order ID" /></Column>
+                    <Column id="colCustomerID"><Text text="Customer ID" /></Column>
+                    <Column id="colEmployeeID"><Text text="Employee ID" /></Column>
+                    <Column id="colOrderDate"><Text text="Order Date" /></Column>
+                    <Column id="colRequiredDate"><Text text="Required Date" /></Column>
+                    <Column id="colShipCountry"><Text text="Ship Country" /></Column>
+                    <Column id="colFreight"><Text text="Freight" /></Column>
+                    <Column id="colDeliveryStatus"><Text text="Delivery Status" /></Column>
+                    <Column id="colShipName" visible="false"><Text text="Ship Name" /></Column>
+                    <Column id="colShipCity" visible="false"><Text text="Ship City" /></Column>
+                    <Column id="colShipAddress" visible="false"><Text text="Ship Address" /></Column>
+                    <Column id="colShipRegion" visible="false"><Text text="Ship Region" /></Column>
+                    <Column id="colShipPostalCode" visible="false"><Text text="Postal Code" /></Column>
+                    <Column id="colShippedDate" visible="false"><Text text="Shipped Date" /></Column>
+                    <Column id="colActions" visible="false"><Text text="Actions" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{OrderID}" />
+                            <Text text="{CustomerID}" />
+                            <Text text="{EmployeeID}" />
+                            <Text text="{path: 'OrderDate', formatter: '.formatter.formatOrderDate'}" />
+                            <Text text="{path: 'RequiredDate', formatter: '.formatter.formatOrderDate'}" />
+                            <Text text="{ShipCountry}" />
+                            <ObjectStatus
+                                text="{path: 'Freight', formatter: '.formatter.formatFreightText'}"
+                                state="{path: 'Freight', formatter: '.formatter.formatFreightState'}" />
+                            <ObjectStatus
+                                text="{parts: ['OrderDate','RequiredDate'], formatter: '.formatter.formatDeliveryText'}"
+                                state="{parts: ['OrderDate','RequiredDate'], formatter: '.formatter.formatDeliveryStatus'}" />
+                            <Text text="{ShipName}" />
+                            <Text text="{ShipCity}" />
+                            <Text text="{ShipAddress}" />
+                            <Text text="{ShipRegion}" />
+                            <Text text="{ShipPostalCode}" />
+                            <Text text="{path: 'ShippedDate', formatter: '.formatter.formatOrderDate'}" />
+                            <HBox>
+                                <Button icon="sap-icon://edit" press="onEditRow"  type="Transparent" />
+                                <Button icon="sap-icon://delete" press="onDeleteRow" type="Transparent" />
+                            </HBox>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
